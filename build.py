@@ -14,6 +14,57 @@ OUT = ROOT / "_site"
 EMAIL = S["email"]
 CONTACT = f'<a href="mailto:{EMAIL}">{EMAIL}</a>' if EMAIL else "the Support link on our App Store page"
 
+GA_ID = S.get("gaId", "")
+# Google Analytics. Visitors in European time zones (the UK and the EU ask for consent before
+# analytics cookies) see a small banner first; elsewhere it loads at once. Ads consent is always denied.
+ANALYTICS = "" if not GA_ID else """
+<style>
+#consent{position:fixed;left:12px;right:12px;bottom:12px;z-index:10;max-width:560px;margin:0 auto;background:#fff;color:#1c1b22;border:1px solid #e6dcc3;border-radius:16px;padding:16px 18px;box-shadow:0 8px 28px rgba(0,0,0,.18);font-size:15px;line-height:1.5}
+#consent p{margin:0 0 12px}#consent div{display:flex;gap:10px;flex-wrap:wrap}
+#consent button{font:inherit;font-weight:700;border-radius:12px;padding:10px 20px;min-height:44px;cursor:pointer;border:1.5px solid #D99E26;background:transparent;color:#5c3f06}
+#consent button[data-yes]{background:#D99E26;color:#2a1c02}
+</style>
+<script>
+(function () {
+  var ID = '%s', KEY = 'analytics-consent';
+  function read() { try { return localStorage.getItem(KEY); } catch (e) { return null; } }
+  function write(v) { try { localStorage.setItem(KEY, v); } catch (e) {} }
+  function load() {
+    if (window.gtag) return;
+    var s = document.createElement('script');
+    s.async = true;
+    s.src = 'https://www.googletagmanager.com/gtag/js?id=' + ID;
+    document.head.appendChild(s);
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function () { dataLayer.push(arguments); };
+    gtag('consent', 'default', { ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: 'granted' });
+    gtag('js', new Date());
+    gtag('config', ID);
+  }
+  function ask() {
+    if (document.getElementById('consent')) return;
+    var box = document.createElement('div');
+    box.id = 'consent';
+    box.setAttribute('role', 'dialog');
+    box.setAttribute('aria-label', 'Cookie choice');
+    box.innerHTML = '<p>We use Google Analytics to see how many people visit this site. No ads, no tracking across sites.</p><div><button data-yes>OK</button><button data-no>No, thanks</button></div>';
+    box.querySelector('[data-yes]').onclick = function () { write('yes'); box.remove(); load(); };
+    box.querySelector('[data-no]').onclick = function () { write('no'); box.remove(); };
+    document.body.appendChild(box);
+  }
+  var zone = '';
+  try { zone = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) {}
+  var europe = zone.indexOf('Europe/') === 0 || zone.indexOf('Atlantic/') === 0;
+  var choice = read();
+  window.cookieChoice = function () { ask(); return false; };
+  document.addEventListener('DOMContentLoaded', function () {
+    if (choice === 'yes' || (!europe && choice !== 'no')) load();
+    else if (europe && choice === null) ask();
+  });
+})();
+</script>
+""" % GA_ID
+
 CSS = """
 :root{--paper:#FCF8EE;--ink:#17142E;--card:#29264F;--gold:#D99E26;--goldtext:#8A5E0A;--text:#1c1b22;--muted:#6b6656}
 *{box-sizing:border-box}
@@ -46,7 +97,7 @@ def page(path, title, description, body):
 <title>{html.escape(title)}</title>
 <meta name="description" content="{html.escape(description)}">
 <link rel="icon" href="/icon.png">
-<style>{CSS}</style>
+<style>{CSS}</style>{ANALYTICS}
 </head>
 <body>
 <header>
@@ -56,7 +107,7 @@ def page(path, title, description, body):
 <main>
 {body}
 </main>
-<footer><span>© 2026 {html.escape(S['publisher'].split(',')[0])}</span><a href="/privacy/">Privacy Policy</a><a href="/terms/">Terms of Use</a><a href="/#support">Support</a></footer>
+<footer><span>© 2026 {html.escape(S['publisher'].split(',')[0])}</span><a href="/privacy/">Privacy Policy</a><a href="/terms/">Terms of Use</a><a href="/#support">Support</a>{'<a href="#" onclick="return cookieChoice()">Cookie choice</a>' if GA_ID else ''}</footer>
 </body>
 </html>
 """
@@ -123,7 +174,7 @@ PRIVACY = f"""
 <p>If you allow notifications, the app shows one on your own device when you tap "Read the Bible" on a locked app. It is created on the iPhone and is not sent through any server of ours.</p>
 
 <h2>This website</h2>
-<p>This website does not use cookies, analytics or advertising. It is hosted on GitHub Pages; as with any website, the host may log technical data such as IP addresses. See GitHub's privacy statement.</p>
+<p>The app itself has no analytics. This website uses Google Analytics to count visits (pages viewed, country, type of device). Visitors in Europe are asked first and can say no; you can change your answer any time with the "Cookie choice" link at the bottom of the page. We do not use advertising cookies. The site is hosted on GitHub Pages; as with any website, the host may log technical data such as IP addresses.</p>
 
 <h2>Children</h2>
 <p>The app is not directed at children under 13 and does not knowingly collect information from anyone.</p>
