@@ -8,6 +8,8 @@ Run:  python3 build.py
 import html, json, shutil
 from pathlib import Path
 
+import plan
+
 ROOT = Path(__file__).resolve().parent
 S = json.loads((ROOT / "settings.json").read_text())
 OUT = ROOT / "_site"
@@ -85,10 +87,24 @@ h2{font:700 24px/1.25 ui-serif,'New York',Georgia,serif;margin:36px 0 10px}
 ol,ul{padding-left:22px}li{margin:6px 0}
 .note{color:var(--muted);font-size:15px}
 footer{padding-top:28px;padding-bottom:40px;margin-top:48px;border-top:1px solid #e6dcc3;color:var(--muted);font-size:15px;display:flex;gap:18px;flex-wrap:wrap}
+table{width:100%;border-collapse:collapse;font-size:16px;margin:8px 0 16px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid #e6dcc3;vertical-align:top}
+th{color:var(--muted);font-weight:600;font-size:14px}
+td.date{white-space:nowrap;color:var(--goldtext);font-weight:600;width:8.5em}
+details{border:1px solid #e6dcc3;border-radius:14px;margin:10px 0;background:#fff}
+summary{cursor:pointer;padding:14px 16px;font-weight:700}
+summary span{font-weight:400;color:var(--muted)}
+details table{margin:0 0 6px}details td,details th{padding-left:16px}
+.download{background:#fff;border:1.5px solid var(--gold);border-radius:24px;padding:24px 26px;margin:28px 0}
+.download h2{margin-top:0}.download p{margin:0 0 10px}
+@media (max-width:520px){h1{font-size:32px}nav{gap:14px}}
 """
 
+BASE = f"https://{S['domain']}" if S["domain"] else ""
 
-def page(path, title, description, body):
+
+def page(path, title, description, body, head=""):
+    url = f"{BASE}/{path}/" if path else f"{BASE}/"
     doc = f"""<!doctype html>
 <html lang="en">
 <head>
@@ -96,18 +112,23 @@ def page(path, title, description, body):
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{html.escape(title)}</title>
 <meta name="description" content="{html.escape(description)}">
+<link rel="canonical" href="{url}">
+<meta property="og:title" content="{html.escape(title)}">
+<meta property="og:description" content="{html.escape(description)}">
+<meta property="og:url" content="{url}">
+<meta property="og:site_name" content="BiblePass">
 <link rel="icon" href="/icon.png">
-<style>{CSS}</style>{ANALYTICS}
+<style>{CSS}</style>{ANALYTICS}{head}
 </head>
 <body>
 <header>
 <a class="brand" href="/"><img src="/icon.png" alt="">BiblePass</a>
-<nav><a href="/#how">How it works</a><a href="/#support">Support</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a></nav>
+<nav><a href="/#how">How it works</a><a href="/bible-in-a-year-reading-plan/">Reading plan</a><a href="/#support">Support</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a></nav>
 </header>
 <main>
 {body}
 </main>
-<footer><span>© 2026 {html.escape(S['publisher'].split(',')[0])}</span><a href="/privacy/">Privacy Policy</a><a href="/terms/">Terms of Use</a><a href="/#support">Support</a>{'<a href="#" onclick="return cookieChoice()">Cookie choice</a>' if GA_ID else ''}</footer>
+<footer><span>© 2026 {html.escape(S['publisher'].split(',')[0])}</span><a href="/bible-in-a-year-reading-plan/">Bible in a Year Plan</a><a href="/privacy/">Privacy Policy</a><a href="/terms/">Terms of Use</a><a href="/#support">Support</a>{'<a href="#" onclick="return cookieChoice()">Cookie choice</a>' if GA_ID else ''}</footer>
 </body>
 </html>
 """
@@ -218,6 +239,96 @@ TERMS = f"""
 
 NOT_FOUND = '<h1>Page not found</h1><p>Go back to the <a href="/">home page</a>.</p>'
 
+PLAN_YEAR = 2027
+PLAN_PATH = "bible-in-a-year-reading-plan"
+PLAN_PDF = f"/bible-in-a-year-reading-plan-{PLAN_YEAR}.pdf"
+SPANS = plan.month_spans(PLAN_YEAR)
+BY_MONTH = plan.months(PLAN_YEAR)
+MONTH_NAMES = {m: rows[0][0].strftime("%B") for m, rows in BY_MONTH.items()}
+NT_START = next(d for d, text, _ in plan.plan(PLAN_YEAR) if "Matthew" in text)
+
+PLAN_FAQ = [
+    ("How many chapters a day is this plan?",
+     "Three or four. The Bible has 1,189 chapters, and the plan spreads them evenly over the 365 days of the year."),
+    ("How long does it take each day?",
+     "Most days take about 10 to 15 minutes at a normal reading pace. Days with long chapters, like July 3 with Psalm 119, take a little longer."),
+    ("Can I start after January 1?",
+     "Yes. Either start with the reading for today's date and catch up on the earlier days when you can, or begin at Genesis 1 whenever you start and follow the days in order. You will finish 365 days later."),
+    ("Which Bible translation should I use?",
+     "Any. The plan follows books and chapters, which are the same in the King James Version and most English Bibles. Catholic Bibles include a few more books, which this plan does not cover."),
+    ("Why read straight through instead of in chronological order?",
+     "Straight through is the simplest way to read the whole Bible: there is nothing to look up and no jumping between books. You just keep reading from where you stopped. A chronological plan, which follows events in historical order, is another good choice if you have already read the Bible through once."),
+    ("Is the PDF really free?",
+     "Yes. Download it, print it and share it with your church or small group. No sign-up and no email needed."),
+]
+
+overview = "".join(f"<tr><td class=\"date\">{MONTH_NAMES[m]}</td><td>{SPANS[m]}</td></tr>" for m in sorted(SPANS))
+days = "".join(
+    f"""<details{' open' if m == 1 else ''}><summary>{MONTH_NAMES[m]} <span>{SPANS[m]}</span></summary>
+<table><tr><th>Date</th><th>Reading</th></tr>"""
+    + "".join(f"<tr><td class=\"date\">{d.strftime('%a, %b')} {d.day}</td><td>{text}</td></tr>" for d, text, _ in rows)
+    + "</table></details>\n"
+    for m, rows in sorted(BY_MONTH.items()))
+faq = "".join(f"<h3>{html.escape(q)}</h3><p>{html.escape(a)}</p>" for q, a in PLAN_FAQ)
+
+PLAN_TITLE = f"Bible in a Year Reading Plan {PLAN_YEAR} (Free Printable PDF)"
+PLAN_DESC = (f"Read the whole Bible in {PLAN_YEAR} with a free printable PDF: Genesis to Revelation in order, "
+             "3 or 4 chapters a day, every date listed.")
+PLAN_HEAD = "\n<script type=\"application/ld+json\">" + json.dumps({
+    "@context": "https://schema.org",
+    "@graph": [
+        {"@type": "Article", "headline": PLAN_TITLE, "description": PLAN_DESC,
+         "datePublished": "2026-12-02", "dateModified": "2026-12-02",
+         "author": {"@type": "Person", "name": S["publisher"].split(",")[0]},
+         "publisher": {"@type": "Organization", "name": "BiblePass", "logo": {"@type": "ImageObject", "url": f"{BASE}/icon.png"}},
+         "mainEntityOfPage": f"{BASE}/{PLAN_PATH}/"},
+        {"@type": "FAQPage", "mainEntity": [
+            {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in PLAN_FAQ]},
+    ]}) + "</script>"
+
+PLAN = f"""
+<h1>{PLAN_TITLE}</h1>
+<p class="lead">A simple plan to read the whole Bible in {PLAN_YEAR}. Genesis to Revelation, in order, 3 or 4 chapters a day. Print it, tick a box each day, and by December 31 you will have read every chapter.</p>
+
+<div class="download">
+<h2>Free printable PDF</h2>
+<p>All 365 days on 6 pages, two months per page, with a box to tick for every reading. US Letter size. No sign-up.</p>
+<a class="button" href="{PLAN_PDF}" download>Download the {PLAN_YEAR} plan (PDF)</a>
+</div>
+
+<h2>How the plan works</h2>
+<ul>
+<li>It covers all 1,189 chapters of the Bible in 365 days, from Friday, January 1 to Friday, December 31, {PLAN_YEAR}.</li>
+<li>Each day is 3 or 4 chapters. For most people that is about 10 to 15 minutes.</li>
+<li>It goes straight through the Bible in the order of its books. There is nothing to look up each morning: you simply keep reading from where you stopped.</li>
+<li>It works with any translation, because it follows chapters, not page numbers.</li>
+</ul>
+
+<h2>Where the year takes you</h2>
+<table><tr><th>Month</th><th>Reading</th></tr>{overview}</table>
+<p>The Old Testament carries you into the autumn. You start Matthew on {NT_START.strftime('%B')} {NT_START.day} and finish Revelation on New Year's Eve.</p>
+
+<h2>Tips for finishing the year</h2>
+<p><strong>Pick a time, not just a goal.</strong> The same moment every day works better than "sometime today": with your morning coffee, on your lunch break, or before bed.</p>
+<p><strong>Read before you scroll.</strong> If your phone is the first thing you reach for, put the reading in front of it. Ten minutes in the Word first, then everything else.</p>
+<p><strong>Missed a day? Do not start over.</strong> Read today's chapters and catch up on the missed ones when you have a few extra minutes, or simply keep going from where you stopped and finish a few days into January. The goal is reading the Word, not keeping a perfect record.</p>
+<p><strong>Expect slower stretches.</strong> Parts of Leviticus, Numbers, Chronicles and the prophets are dense. It is fine to read them at a steady pace and slow down where a passage speaks to you.</p>
+<p><strong>Read with someone.</strong> Share this plan with a friend, your family or your small group, and talk once a week about what stood out.</p>
+
+<div class="card">
+<h2>Make your phone wait for the Word</h2>
+<p>BiblePass keeps Instagram, TikTok, YouTube or any app you choose locked until you read the Bible. One minute of reading earns 3, 5 or 10 minutes in your apps, at the rate you pick.</p>
+<p>Inside is the whole King James Bible as one continuous page that opens where you stopped, so reading straight through, like this plan, is just "keep reading".</p>
+{store}
+</div>
+
+<h2>The full {PLAN_YEAR} plan, day by day</h2>
+{days}
+
+<h2>Questions</h2>
+{faq}
+"""
+
 if OUT.exists():
     shutil.rmtree(OUT)
 OUT.mkdir()
@@ -225,6 +336,7 @@ page("", "BiblePass: Screen Time Control",
      "BiblePass keeps your social apps locked until you read the Bible. One minute in the Word earns minutes in your apps.", HOME)
 page("privacy", "Privacy Policy | BiblePass", "BiblePass collects nothing: everything stays on your iPhone.", PRIVACY)
 page("terms", "Terms of Use | BiblePass", "Terms of Use for the BiblePass app and the BiblePass Plus subscription.", TERMS)
+page(PLAN_PATH, PLAN_TITLE, PLAN_DESC, PLAN, PLAN_HEAD)
 (OUT / "404.html").write_text((OUT / "index.html").read_text().split("<main>")[0] + "<main>\n" + NOT_FOUND + "\n</main>\n</body>\n</html>\n")
 for extra in (ROOT / "static").iterdir():  # icon, Google verification file
     shutil.copy(extra, OUT / extra.name)
@@ -233,6 +345,6 @@ if S["domain"]:
     (OUT / "CNAME").write_text(S["domain"] + "\n")
     base = f"https://{S['domain']}"
     (OUT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
-                                     + "".join(f"<url><loc>{base}{p}</loc></url>\n" for p in ["/", "/privacy/", "/terms/"]) + "</urlset>\n")
+                                     + "".join(f"<url><loc>{base}{p}</loc></url>\n" for p in ["/", f"/{PLAN_PATH}/", "/privacy/", "/terms/"]) + "</urlset>\n")
     (OUT / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {base}/sitemap.xml\n")
 print("built", sorted(str(p.relative_to(OUT)) for p in OUT.rglob("*") if p.is_file()))
