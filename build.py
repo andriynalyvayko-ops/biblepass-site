@@ -175,7 +175,8 @@ page("", "BiblePass: Screen Time Control",
 page("privacy", "Privacy Policy | BiblePass", "BiblePass collects nothing: everything stays on your iPhone.", PRIVACY)
 page("terms", "Terms of Use | BiblePass", "Terms of Use for the BiblePass app and the BiblePass Plus subscription.", TERMS)
 (OUT / "404.html").write_text((OUT / "index.html").read_text().split("<main>")[0] + "<main>\n" + NOT_FOUND + "\n</main>\n</body>\n</html>\n")
-shutil.copy(ROOT / "static/icon.png", OUT / "icon.png")
+for extra in (ROOT / "static").iterdir():  # icon, Google verification file
+    shutil.copy(extra, OUT / extra.name)
 (OUT / ".nojekyll").write_text("")
 if S["domain"]:
     (OUT / "CNAME").write_text(S["domain"] + "\n")
