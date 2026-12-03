@@ -5,7 +5,7 @@ seo_title: "Bible Reading Plan for Kids and Families (Free PDF)"
 description: "A free family Bible reading plan: 52 well-loved Bible stories, one a week for a year, from creation to the new creation, with simple questions to ask together."
 lead: "Children do not need the whole Bible in a year. They need the big stories, read aloud, often, by someone who loves them. Here are 52 of them, one a week, with a printable checklist for the fridge."
 topic: "Reading plans"
-date: "2026-12-09"
+date: "2026-12-08"
 order: 9
 card_title: "52 Bible stories for kids and families"
 card_summary: "One story a week for a year, with a printable checklist."

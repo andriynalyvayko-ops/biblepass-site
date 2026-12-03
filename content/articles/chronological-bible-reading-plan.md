@@ -5,7 +5,7 @@ seo_title: "Chronological Bible Reading Plan 2027 (Free Printable PDF)"
 description: "Read the Bible in the order events happened: a free chronological Bible reading plan for 2027, 3 or 4 chapters a day, with a printable PDF and every date listed."
 lead: "A chronological plan reads the Bible roughly in the order things happened, so Job sits with the patriarchs, the Psalms sit with David, and the prophets speak alongside the kings they warned. Here is a free one for 2027."
 topic: "Reading plans"
-date: "2026-12-05"
+date: "2026-12-03"
 read_minutes: 6
 order: 2
 card_title: "Chronological Bible Reading Plan 2027"

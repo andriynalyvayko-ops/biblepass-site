@@ -5,7 +5,7 @@ seo_title: "BiblePass vs Brick: A Faith-Based Brick Alternative"
 description: "Brick locks apps until you tap a physical key. BiblePass locks them until you read the Bible. An honest comparison of how each works, what it costs and who it suits."
 lead: "Brick and BiblePass both lock the apps that eat your day. The difference is the key: a small device you have to walk to, or a few minutes in Scripture."
 topic: "Screen time"
-date: "2026-12-07"
+date: "2026-12-06"
 order: 1
 keywords: "brick app blocker, brick phone app blocker, brick alternative, christian app blocker"
 og_image: "/og/brick-alternative.png"

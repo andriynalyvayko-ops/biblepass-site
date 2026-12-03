@@ -5,7 +5,7 @@ seo_title: "M'Cheyne Bible Reading Plan: How It Works and Free PDF"
 description: "Robert Murray M'Cheyne's 1842 calendar takes you through the Old Testament once and the New Testament and Psalms twice a year. How it works, how to adapt it, and free printable copies."
 lead: "In 1842 a young Scottish pastor wrote a reading calendar for his church. It is still one of the most loved Bible reading plans in the world. Here is how it works, why people stick with it, and how to make it fit a busy life."
 topic: "Reading plans"
-date: "2026-12-05"
+date: "2026-12-04"
 order: 3
 card_title: "M'Cheyne Bible Reading Plan, explained"
 card_summary: "Four readings a day, the whole Bible in a year, the New Testament and Psalms twice."

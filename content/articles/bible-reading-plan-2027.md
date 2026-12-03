@@ -5,7 +5,7 @@ seo_title: "Bible Reading Plan 2027: Free Printable PDFs"
 description: "Three free Bible reading plans with 2027 dates: Bible in a Year, chronological, and the New Testament on weekdays. Print, tick a box each day, start January 1."
 lead: "A new year is the easiest time to start reading the Bible every day. Here are three free plans with every date of 2027 printed on them, from the whole Bible in order to one New Testament chapter each weekday."
 topic: "Reading plans"
-date: "2026-12-04"
+date: "2026-12-03"
 read_minutes: 4
 order: 6
 card_title: "Bible Reading Plan 2027: three free PDFs"

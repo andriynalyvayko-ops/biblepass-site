@@ -5,7 +5,7 @@ seo_title: "A Simple Bible App That Helps You Read Every Day"
 description: "BiblePass is a simple KJV Bible app for iPhone: the whole Bible as one page, no ads, no account, and your social apps stay locked until you read."
 lead: "Most Bible apps try to do everything: dozens of translations, videos, plans, social feeds. BiblePass does less on purpose. It gives you the whole King James Bible, remembers your place, and makes sure you actually open it."
 topic: "Using the app"
-date: "2026-12-08"
+date: "2026-12-05"
 order: 1
 keywords: "simple bible app, best bible app for iphone, king james bible app, kjv bible app, bible in a year app, read the bible in a year app"
 og_image: "/og/simple-bible-app.png"

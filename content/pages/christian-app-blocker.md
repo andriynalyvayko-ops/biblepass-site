@@ -5,7 +5,7 @@ seo_title: "Christian App Blockers Compared: BiblePass, Opal, Freedom"
 description: "Opal and Freedom block distracting apps. BiblePass unlocks them when you read the Bible. What each one does, what it costs, and which fits a Christian who wants less scrolling."
 lead: "Most app blockers are built to protect your focus. A Christian app blocker asks a different question: what should the time go to instead? Here is how BiblePass compares with two of the best-known blockers, Opal and Freedom."
 topic: "Screen time"
-date: "2026-12-07"
+date: "2026-12-06"
 order: 2
 keywords: "christian app blocker, opal app blocker, freedom app blocker, bloom app blocker, shift app blocker, best app blocker"
 og_image: "/og/christian-app-blocker.png"

@@ -5,7 +5,7 @@ seo_title: "Advent 2026 and Lent 2027 Bible Reading Plans (Free PDF)"
 description: "Two free seasonal Bible reading plans: Advent, December 1 to 25, from the first promise to the manger, and Lent 2027, Ash Wednesday to Easter, through Luke and John."
 lead: "The church year has two seasons made for slowing down and reading: Advent before Christmas and Lent before Easter. Here are two short plans, one chapter a day, with a printable PDF for both."
 topic: "Reading plans"
-date: "2026-12-04"
+date: "2026-12-03"
 order: 8
 card_title: "Advent and Lent reading plans"
 card_summary: "One chapter a day: Advent to Christmas, and Lent 2027 to Easter Sunday."

@@ -5,7 +5,7 @@ seo_title: "Bible Reading Plans: 30 Day, 90 Day, 52 Week, 2 Year (PDF)"
 description: "Free printable Bible reading plans for every pace: the Gospels in 30 days, the Bible in 90 days, 6 months, 52 weeks, 2 years or 3 years. Pick one and start any day."
 lead: "A good reading plan is one you can actually keep. Here are seven free printable plans, from a 30-day start in the Gospels to the whole Bible in three years. None of them is tied to a date, so you can start today."
 topic: "Reading plans"
-date: "2026-12-06"
+date: "2026-12-05"
 order: 5
 card_title: "Bible reading plans for every pace (free PDFs)"
 card_summary: "30 days, 90 days, 6 months, 52 weeks, 2 years or 3 years. Start any day."

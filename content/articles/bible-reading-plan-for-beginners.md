@@ -5,7 +5,7 @@ seo_title: "Bible Reading Plan for Beginners: Where to Start"
 description: "New to reading the Bible? Where to start, how much to read a day, a free 30-day plan through the Gospels, and simple ways to keep going when life gets busy."
 lead: "The Bible is not one book you read from page one. It is a library, and where you start makes a big difference. Here is a gentle way in, a free 30-day plan, and what to do on the days it does not happen."
 topic: "Reading habit"
-date: "2026-12-06"
+date: "2026-12-04"
 order: 4
 card_title: "Bible reading plan for beginners"
 card_summary: "Where to start, how much to read, and a free 30-day plan through the Gospels."

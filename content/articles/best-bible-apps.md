@@ -5,7 +5,7 @@ seo_title: "Best Bible Apps in 2027: Honest Comparison"
 description: "YouVersion, Bible Gateway, Dwell and BiblePass compared: translations, audio, plans, price, and which one fits the way you actually read the Bible."
 lead: "There is no single best Bible app. There is the best one for the way you read. Here is an honest look at four popular choices, including ours, and who each one is really for."
 topic: "Using the app"
-date: "2026-12-08"
+date: "2026-12-07"
 order: 10
 card_title: "Best Bible apps, honestly compared"
 card_summary: "YouVersion, Bible Gateway, Dwell and BiblePass: who each one is for."

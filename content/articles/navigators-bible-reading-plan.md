@@ -5,7 +5,7 @@ seo_title: "Navigators Bible Reading Plan: How It Works and Free PDF"
 description: "The Navigators Bible Reading Plan reads four passages a day from different parts of the Bible, with only 25 readings a month. How it works, who it suits, and where to get it."
 lead: "Many Bible reading plans fail on the same day: the one you miss. The Navigators plan was built around that problem, with only 25 readings in each month. Here is how it works and how to get the official free copy."
 topic: "Reading plans"
-date: "2026-12-09"
+date: "2026-12-07"
 order: 7
 card_title: "Navigators Bible Reading Plan, explained"
 card_summary: "Four passages a day, 25 readings a month, room to catch up."
