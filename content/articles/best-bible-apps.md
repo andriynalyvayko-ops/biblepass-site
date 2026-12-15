@@ -57,7 +57,7 @@ Dwell is built for listening. Professional narrators, a choice of voices and bac
 
 Our app, and deliberately small. BiblePass has the complete King James Version as one continuous page that opens where you stopped. Its real job is the habit: the apps you choose, like Instagram, TikTok or YouTube, stay locked until you read. One minute of reading earns 3, 5 or 10 minutes in your apps. There is no account, no analytics, and nothing leaves your iPhone.
 
-It has no other translations, no audio and no built-in reading plans. Reading is free, always; the free version locks one app, and BiblePass Plus locks any number for $29.99 a year with the first week free, or $3.99 a week. iPhone only.
+It has no other translations, no audio and no built-in reading plans. Reading is free, always; the free version locks one app, and BiblePass Plus locks any number for $29.99 a year with the first week free, or $3.99 a week. On iPhone now; Android coming soon.
 
 {{app screen="reading" alt="Reading Genesis 6 in BiblePass" label="BiblePass" title="Built for the daily habit" text="The whole King James Bible, opening where you stopped. Your social apps wait until you have read."}}
 

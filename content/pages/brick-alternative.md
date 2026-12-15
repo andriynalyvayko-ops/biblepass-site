@@ -17,7 +17,7 @@ faq:
   - question: "Can I use Brick and BiblePass together?"
     answer: "We have not tested the two together, so we cannot promise they work well side by side. It is simpler to choose one way of locking a given app."
   - question: "Does BiblePass work on Android?"
-    answer: "No, BiblePass is for iPhone only."
+    answer: "Not yet. BiblePass is on iPhone now, and an Android version is coming soon."
 ---
 > Prices and features below are from public listings and published reviews as of December 2026. They change, so check each product's own site before you buy. Brick is a trademark of its owner; BiblePass is not affiliated with it.
 
@@ -44,12 +44,12 @@ Only real reading counts: if the text is not scrolled for a minute, the timer st
 | Hardware | None | NFC tag, about $59 |
 | Ongoing cost | Free for 1 app; Plus $29.99 a year or $3.99 a week | No subscription reported |
 | Emergency access | 3 skips a day, 5 minutes each | A few emergency unlocks |
-| Phones | iPhone | iPhone and Android |
+| Phones | iPhone; Android coming soon | iPhone and Android |
 | What you get back | Time in Scripture every day | Time away from the phone |
 
 ## Which one fits you?
 
-**Brick may suit you** if you want hard stops for set blocks of time, like work hours or evenings, and you like the idea of a key that lives in another room. It also works on Android.
+**Brick may suit you** if you want hard stops for set blocks of time, like work hours or evenings, and you like the idea of a key that lives in another room. It also works on Android today.
 
 **BiblePass may suit you** if you do not want to cut your apps off completely, but you want them to cost something, and you would like that cost to be time in God's Word. It is also the cheaper way to start: there is nothing to buy, and the free version locks one app.
 

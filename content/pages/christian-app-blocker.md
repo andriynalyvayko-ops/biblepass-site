@@ -33,7 +33,7 @@ Not a cross on the icon. Most blockers stop you, and then leave a gap. For a Chr
 | How you get back in | Read: 1 minute earns 3, 5 or 10 | Wait for the session or limit to end | Wait for the session to end |
 | Free version | Lock 1 app, whole Bible, 3 skips a day | App blocking with 1 rule | 7-day free trial of Premium |
 | Paid price | $29.99 a year or $3.99 a week | About $99.99 a year or $19.99 a month | About $39.99 a year; one-time option |
-| Devices | iPhone | iPhone, Mac, Android | Mac, Windows, iPhone, Android, Chromebook |
+| Devices | iPhone; Android coming soon | iPhone, Mac, Android | Mac, Windows, iPhone, Android, Chromebook |
 
 ## Opal
 

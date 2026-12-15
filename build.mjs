@@ -766,7 +766,7 @@ plainPage({
   content: `<h1 style="${h1}">Get BiblePass</h1>
 ${
   inStores.length
-    ? `<p style="margin: 0 0 24px; color: #625C70">BiblePass is free to start: lock one app and read the whole Bible. iPhone only.</p>
+    ? `<p style="margin: 0 0 24px; color: #625C70">BiblePass is free to start: lock one app and read the whole Bible. On iPhone now; the Android version is coming soon.</p>
 <div style="display: flex; flex-wrap: wrap; gap: 12px">${inStores.join('\n')}</div>`
     : `<p style="margin: 0 0 16px">BiblePass is not in the App Store yet. Apple is reviewing the first version for iPhone.</p>
 <p style="margin: 0 0 16px">Write to <a href="mailto:${SUPPORT}?subject=Tell%20me%20when%20BiblePass%20is%20out">${SUPPORT}</a> and we will email you the day it is out. We will use your address for that one message only.</p>

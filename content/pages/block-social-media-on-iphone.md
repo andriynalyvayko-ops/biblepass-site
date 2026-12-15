@@ -19,7 +19,7 @@ faq:
   - question: "Can I get around the block?"
     answer: "Yes, if you really want to: you can switch off BiblePass's Screen Time permission in the iPhone Settings. Three times a day you can also open your apps for 5 minutes without reading. BiblePass is a nudge you choose, not a cage."
   - question: "Is there a version for Android?"
-    answer: "No. BiblePass is for iPhone only."
+    answer: "Not yet. BiblePass is on iPhone now, and an Android version is coming soon."
 ---
 ## Three ways to block social media on iPhone
 
